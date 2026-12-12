@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "guarantees enough vertices to complete",
+      "id": "source-claim",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      OneThirdMinimumDegree G →\n      ∀ t j k : VegaColor, t ≠ j → t ≠ k → j ≠ k →\n        let tSize := VegaBorderSize f t\n        let allBorders := tSize + VegaBorderSize f j + VegaBorderSize f k\n        let cycles := VegaClassSize f (.cycleX j) + VegaClassSize f (.cycleY j) +\n          VegaClassSize f (.cycleX k) + VegaClassSize f (.cycleY k)\n        let centers := VegaClassSize f .apexX + VegaClassSize f .apexY\n        let slack := VegaColorSlack dY dR f j + VegaColorSlack dY dR f k\n        (cycles : ℚ) = 2 * (n : ℚ) / 3 - 2 * tSize - slack ∧\n        2 * (tSize : ℚ) + slack ≤ allBorders ∧ n ≤ 2 * (tSize + cycles + centers)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b13e406af66bfbeab865042d8cc085da973a811c",
+  "reading": {
+    "en": {
+      "contribution": "The availability bound precedes the extra slack, size and ordering conditions in Proposition Four dot Four. It is used again in the twelve-vertex case.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "The availability bound precedes the extra slack, size and ordering conditions in Proposition Four dot Four. It is used again in the twelve-vertex case.",
+      "statement": "In a Vega blow-up of minimum degree greater than $n/3$, the total order of the four complementary cycle classes is $2n/3$ minus twice the fixed border size and their combined slack. The total border size bounds twice the fixed border size plus that slack, and the fixed border, the four cycle classes, and the two centers contain at least $n/2$ vertices.",
+      "title": "Available vertices for completing a Vega border"
+    },
+    "zh": {
+      "contribution": "形式化补全 Vega 边界所需的顶点数界的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验补全 Vega 边界所需的顶点数界。",
+      "statement": "在最小度大于 $n/3$ 的 Vega 吹胀图中，四个互补环类的总大小等于 $2n/3$ 减去所选边界大小的两倍及四个环类的总余量。边界总大小不小于所选边界大小的两倍加该余量，所选边界与这四个环类和两个中心类合计至少有 $n/2$ 个顶点。",
+      "title": "补全 Vega 边界所需的顶点数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F66-VegaBorderCompletionAvailability",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "In a Vega blow-up of minimum degree greater than $n/3$, the total order of the four complementary cycle classes is $2n/3$ minus twice the fixed border size and their combined slack. The total border size bounds twice the fixed border size plus that slack, and the fixed border, the four cycle classes, and the two centers contain at least $n/2$ vertices.",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-0Um18ygpW0mJ76w4PXhsvwXyuHnnF9SVVDotAMWPhcI",
+      "scope": "The availability bound precedes the extra slack, size and ordering conditions in Proposition Four dot Four. It is used again in the twelve-vertex case.",
+      "source_statement": "Read the quoted clause in Section 4, page 6, equations 4.3 and 4.4 of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+    "nonvacuity": "The full index-two Vega base has a regular blow-up on thirty-five vertices of degree twelve.",
+    "preparer": "site-publication-b13e406af66bfbeab865042d8cc085da973a811c",
+    "reviewer": "site-review-0Um18ygpW0mJ76w4PXhsvwXyuHnnF9SVVDotAMWPhcI",
+    "source_sha256": "df7ab9e7baa4caf7511ba42262ea7f552a86d9713a844bb829542ce86b7e16a0",
+    "target_digest": "1c294712b05e17d12e5bbbcf71754d6f9c1e1e09d7ac09a3be6b9eb8587f789b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 4, page 6, equations 4.3 and 4.4",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "b13e406af66bfbeab865042d8cc085da973a811c",
+    "sha256": "df7ab9e7baa4caf7511ba42262ea7f552a86d9713a844bb829542ce86b7e16a0"
+  },
+  "source_digest": "df7ab9e7baa4caf7511ba42262ea7f552a86d9713a844bb829542ce86b7e16a0",
+  "sources": {
+    "README.md": {
+      "sha256": "df7ab9e7baa4caf7511ba42262ea7f552a86d9713a844bb829542ce86b7e16a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ndef VegaBlowup {n i : ℕ} (G : SimpleGraph (Fin n))\n    (deleteY deleteRedZero : Bool) (f : Fin n → VegaVertex i) : Prop :=\n  (∀ u, VegaAllowed deleteY deleteRedZero (f u)) ∧\n  (∀ v, VegaAllowed deleteY deleteRedZero v → ∃ u, f u = v) ∧\n  ∀ u v, G.Adj u v ↔ VegaAdj deleteY deleteRedZero (f u) (f v)\n\ndef OneThirdMinimumDegree {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u, n < 3 * (G.neighborSet u).ncard\n\nnoncomputable def VegaClassSize {n i : ℕ} (f : Fin n → VegaVertex i) (v : VegaVertex i) : ℕ :=\n  {u | f u = v}.ncard\n\ndef VegaBorderColor {i : ℕ} : VegaVertex i → Option VegaColor\n  | .red _ => some .red\n  | .blue _ => some .blue\n  | .green _ => some .green\n  | _ => none\n\nnoncomputable def VegaBorderSize {n i : ℕ} (f : Fin n → VegaVertex i) (c : VegaColor) : ℕ :=\n  {u | VegaBorderColor (f u) = some c}.ncard\n\nnoncomputable def VegaDegree {n i : ℕ} (dY dR : Bool) (f : Fin n → VegaVertex i) (v : VegaVertex i) : ℕ :=\n  {u | VegaAdj dY dR v (f u)}.ncard\n\nnoncomputable def VegaSlack {n i : ℕ} (dY dR : Bool) (f : Fin n → VegaVertex i) (v : VegaVertex i) : ℚ :=\n  (VegaDegree dY dR f v : ℚ) - (n : ℚ) / 3\n\nnoncomputable def VegaColorSlack {n i : ℕ} (dY dR : Bool) (f : Fin n → VegaVertex i) (c : VegaColor) : ℚ :=\n  VegaSlack dY dR f (.cycleX c) + VegaSlack dY dR f (.cycleY c)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      OneThirdMinimumDegree G →\n      ∀ t j k : VegaColor, t ≠ j → t ≠ k → j ≠ k →\n        let tSize := VegaBorderSize f t\n        let allBorders := tSize + VegaBorderSize f j + VegaBorderSize f k\n        let cycles := VegaClassSize f (.cycleX j) + VegaClassSize f (.cycleY j) +\n          VegaClassSize f (.cycleX k) + VegaClassSize f (.cycleY k)\n        let centers := VegaClassSize f .apexX + VegaClassSize f .apexY\n        let slack := VegaColorSlack dY dR f j + VegaColorSlack dY dR f k\n        (cycles : ℚ) = 2 * (n : ℚ) / 3 - 2 * tSize - slack ∧\n        2 * (tSize : ℚ) + slack ≤ allBorders ∧ n ≤ 2 * (tSize + cycles + centers)\n",
+    "state": "preparing",
+    "target_digest": "1c294712b05e17d12e5bbbcf71754d6f9c1e1e09d7ac09a3be6b9eb8587f789b"
+  },
+  "target_id": "proposition"
+}
