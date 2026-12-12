@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A deleted center has size zero. The comparable integer formulation of the half availability also covers orders with an odd number of vertices.",
+      "clause": "source-claim",
+      "conclusion": "The two equations give the cycle total and the required inequality, while twice the available vertex count being at least the order gives the half availability.",
+      "definitions": "The cycle total is the sum of the four complementary class sizes, and the Slack functions use rational degrees shifted by one third of the order.",
+      "dependencies": "The two identities in equation four point two yield the cycle total. Disjoint neighborhoods of an edge between the other two colors give the border bound.",
+      "hypotheses": "The minimum degree of every vertex is strictly above one third of the order, and the exact blow-up map hits every retained class.",
+      "nonvacuity": "The color triples exist and the admissible base labels are nonempty for all four variants. The two-center count includes the remaining center after a deletion.",
+      "quantifiers": "All indices at least two and retained variants are considered, with three distinct colors specifying one border and its complement.",
+      "scope_and_credit": "This adds the source's unconditional availability count under the minimum degree hypothesis, independent of the added sparsity assumptions of Proposition four point four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b352b14e6164d1a8abf8e1b705e6f9d6c5bbce54e5fc49f25ec94005d41e543f",
+  "repository": "lean4human/L4H-20261212-210252-2F66-VegaBorderCompletionAvailability",
+  "reviewer_operation": "site-review-0Um18ygpW0mJ76w4PXhsvwXyuHnnF9SVVDotAMWPhcI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the frozen edition at this location and matched each quantified condition and conclusion to the exact manuscript and Lean. The recomputed byte digests match, and the clause occurs in both the quotation and its manuscript. The two equations give the cycle total and the required inequality, while twice the available vertex count being at least the order gives the half availability. This adds the source's unconditional availability count under the minimum degree hypothesis, independent of the added sparsity assumptions of Proposition four point four.",
+  "source_digest": "df7ab9e7baa4caf7511ba42262ea7f552a86d9713a844bb829542ce86b7e16a0",
+  "target_id": "proposition"
+}
