@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-210252-2F66-VegaBorderCompletionAvailability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "In a Vega blow-up of minimum degree greater than $n/3$, the total order of the four complementary cycle classes is $2n/3$ minus twice the fixed border size and their combined slack. The total border size bounds twice the fixed border size plus that slack, and the fixed border, the four cycle classes, and the two centers contain at least $n/2$ vertices.",
+          "title": "Available vertices for completing a Vega border",
+          "value": "The availability bound precedes the extra slack, size and ordering conditions in Proposition Four dot Four. It is used again in the twelve-vertex case."
+        },
+        "zh": {
+          "statement": "在最小度大于 $n/3$ 的 Vega 吹胀图中，四个互补环类的总大小等于 $2n/3$ 减去所选边界大小的两倍及四个环类的总余量。边界总大小不小于所选边界大小的两倍加该余量，所选边界与这四个环类和两个中心类合计至少有 $n/2$ 个顶点。",
+          "title": "补全 Vega 边界所需的顶点数界",
+          "value": "使补全 Vega 边界所需的顶点数界成为可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bispo",
+          "Walner Mendonça",
+          "Guilherme Oliveira Mota"
+        ],
+        "locator": "Section 4, page 6, equations 4.3 and 4.4",
+        "path": "README.md",
+        "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+        "revision": "b13e406af66bfbeab865042d8cc085da973a811c",
+        "sha256": "df7ab9e7baa4caf7511ba42262ea7f552a86d9713a844bb829542ce86b7e16a0"
+      },
+      "state": "preparing",
+      "target_digest": "1c294712b05e17d12e5bbbcf71754d6f9c1e1e09d7ac09a3be6b9eb8587f789b"
+    }
+  }
 }
